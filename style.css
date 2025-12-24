@@ -1,0 +1,500 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #1961ca;
+    --secondary-color: #6b8cbc;
+    --accent-color: #ff4114;
+    --powerball-color: #e53935;
+    --light-color: #f8f9fa;
+    --dark-color: #333;
+    --gray-color: #6c757d;
+    --disabled-color: #808080;
+    --border-radius: 12px;
+    --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    padding: 0 1.5rem;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    background-color: white;
+    box-shadow: var(--box-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo i {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
+
+.logo h1 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+main {
+    background: linear-gradient(10deg, #f9e7c4, #fff7f2);
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+.intro, .circles-section, .info-section {
+    margin-bottom: 3rem;
+}
+
+.intro h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    color: var(--primary-color);
+}
+
+.intro p {
+    color: var(--gray-color);
+    margin-bottom: 1rem;
+}
+
+.intro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.circles-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--dark-color);
+}
+
+.circles-section > p {
+    color: var(--gray-color);
+    margin-bottom: 2rem;
+}
+
+/* Circles container */
+.circles-container {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    padding: 1rem 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Hide scrollbar but keep functionality */
+.circles-container::-webkit-scrollbar {
+    display: none;
+}
+
+.circle {
+    flex: 0 0 auto;
+    min-width: 42px;
+    min-height: 42px;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    border: 4px solid var(--primary-color);
+}
+
+.circle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    opacity: 0.1;
+    z-index: 1;
+}
+
+/* Powerball circle */
+.circle.powerball {
+    border-color: var(--powerball-color);
+    background-color: #fff5f5;
+}
+
+.circle.powerball::before {
+    background: linear-gradient(135deg, var(--powerball-color), #ff8a80);
+    opacity: 0.15;
+}
+
+.powerball-label {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    background-color: var(--powerball-color);
+    color: white;
+    font-size: 0.6rem;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 10px;
+    z-index: 3;
+}
+
+.circle-number {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    z-index: 2;
+}
+
+.circle.powerball .circle-number {
+    color: var(--powerball-color);
+}
+
+/* Button styles */
+.button-container {
+    text-align: center;
+}
+
+.generate-btn {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition), background-color 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255, 126, 95, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.generate-btn:hover:not(:disabled) {
+    background-color: #ff6b4a;
+    box-shadow: 0 6px 15px rgba(255, 126, 95, 0.4);
+}
+
+.generate-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.generate-btn:disabled {
+    background-color: var(--disabled-color);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.generate-btn i {
+    font-size: 1.2rem;
+}
+
+/* Footer */
+.footer {
+    background-color: white;
+    border-top: 1px solid #eee;
+    padding: 2rem 0;
+    margin-top: auto;
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.footer-logo i {
+    font-size: 1.5rem;
+}
+
+.footer-text {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Tablet Styles (768px and up) */
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+        padding: 0 2rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.8rem;
+    }
+    
+    .intro h2 {
+        font-size: 2.2rem;
+    }
+    
+    .circle {
+        width: 85px;
+        height: 85px;
+        border: 6px solid var(--primary-color);
+    }
+    
+    .circle-number {
+        font-size: 1.8rem;
+    }
+    
+    .circles-container {
+        gap: 1rem; 
+    }
+
+    .powerball-label {
+        font-size: 0.7rem;
+        padding: 2px 6px;
+    }
+    
+    .info-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .generate-btn i {
+        font-size: 1.5rem;
+    }
+}
+
+/* Desktop Styles (1024px and up) */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 960px;
+    }
+    
+    .intro h2 {
+        font-size: 2.5rem;
+    }
+    
+    .circle {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .circle-number {
+        font-size: 2.2rem;
+    }
+    
+    .circles-container {
+        gap: 1.5rem;
+    }
+    
+    .generate-btn {
+        padding: 1.2rem 2.5rem;
+        font-size: 1.2rem;
+    }
+    
+    .powerball-label {
+        font-size: 0.8rem;
+        padding: 3px 8px;
+    }
+}
+
+/* Large Desktop Styles (1920px and up) */
+@media (min-width: 1920px) {
+    .container {
+        max-width: 1600px;
+    }
+    
+    .logo h1 {
+        font-size: 2.2rem;
+    }
+    
+    .logo i {
+        font-size: 2.2rem;
+    }
+    
+    .intro h2 {
+        font-size: 3rem;
+    }
+    
+    .intro p {
+        font-size: 1.2rem;
+        max-width: 80%;
+    }
+    
+    .circle {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .circle-number {
+        font-size: 2.8rem;
+    }
+    
+    .circles-container {
+        gap: 2rem;
+        margin-bottom: 3.5rem;
+    }
+    
+    .generate-btn {
+        padding: 1.5rem 3rem;
+        font-size: 1.4rem;
+    }
+    
+    .info-card {
+        padding: 2.5rem 2rem;
+    }
+    
+    .info-card i {
+        font-size: 3rem;
+    }
+    
+    .info-card h4 {
+        font-size: 1.6rem;
+    }
+    
+    .info-card p {
+        font-size: 1.1rem;
+    }
+    
+    .footer-logo {
+        font-size: 1.5rem;
+    }
+    
+    .footer-logo i {
+        font-size: 1.8rem;
+    }
+    
+    .footer-text {
+        font-size: 1.1rem;
+    }
+    
+    .powerball-label {
+        font-size: 0.9rem;
+        padding: 4px 10px;
+        bottom: -8px;
+        right: -8px;
+    }
+}
+
+/* 4K Display Optimizations (3840px and up) */
+@media (min-width: 3840px) {
+    .container {
+        max-width: 3000px;
+        padding: 0 4rem;
+    }
+    
+    .header {
+        padding: 2rem 0;
+    }
+    
+    .logo h1 {
+        font-size: 3.5rem;
+    }
+    
+    .logo i {
+        font-size: 3.5rem;
+    }
+    
+    .main-content {
+        padding: 4rem 0;
+    }
+    
+    .intro h2 {
+        font-size: 4.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .intro p {
+        font-size: 2rem;
+        max-width: 70%;
+        line-height: 1.8;
+    }
+    
+    .circle {
+        width: 180px;
+        height: 180px;
+        border-width: 4px;
+    }
+    
+    .circle-number {
+        font-size: 4.5rem;
+    }
+    
+    .circles-container {
+        gap: 3rem;
+        margin-bottom: 5rem;
+    }
+    
+    .generate-btn {
+        padding: 2.5rem 5rem;
+        font-size: 2.2rem;
+        border-radius: 70px;
+    }
+
+    .footer {
+        padding: 3rem 0;
+    }
+    
+    .footer-logo {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .footer-logo i {
+        font-size: 3rem;
+    }
+    
+    .footer-text {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+}

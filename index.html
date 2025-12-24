@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate Powerball lottery numbers instantly with this number generator application.">
+    <title>Powerball Number Generator</title>
+    <meta name="description" content="An application to generate numbers for Powerball.">
+    <meta name="author" content="Brandon Wallace">
+    <meta name="keywords" content="Powerball, generator, number, random">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fa-solid fa-dice" aria-hidden="true"></i>
+                <h1>Powerball Number Generator</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main-content">
+        <div class="container">
+            <section class="intro">
+                <h2>Your Lucky Numbers!</h2>
+            </section>
+            
+            <section class="circles-section">
+                <div class="circles-container" id="circlesContainer">
+                    <div class="circle" role="img" aria-label="First Powerball number">
+                        <div class="circle-number" id="number1">23</div>
+                    </div>
+                    <div class="circle" role="img" aria-label="Second Powerball number">
+                        <div class="circle-number" id="number2">45</div>
+                    </div>
+                    <div class="circle" role="img" aria-label="Third Powerball number">
+                        <div class="circle-number" id="number3">12</div>
+                    </div>
+                    <div class="circle" role="img" aria-label="Fourth Powerball number">
+                        <div class="circle-number" id="number4">23</div>
+                    </div>
+                    <div class="circle" role="img" aria-label="Fifth Powerball number">
+                        <div class="circle-number" id="number5">45</div>
+                    </div>
+                    <div class="circle powerball" role="img" aria-label="Sixth Powerball number">
+                        <div class="circle-number" id="number6">12</div>
+                    </div>
+                </div>
+                
+                <!-- Generate numbers button -->
+                <div class="button-container">
+                    <button class="generate-btn" id="generateBtn" aria-label="Generate new Powerball numbers">
+                        <i class="fas fa-sync-alt" aria-hidden="true"></i> Generate Numbers
+                    </button>
+                </div>
+                
+            </section>
+            
+            <section class="intro">
+                <p>Each number is between 1 and 69, with the last number between 1 and 26.</p>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-dice" aria-hidden="true"></i>
+                    <span>Powerball Number Generator</span>
+                </div>
+                <p class="footer-text">brandon wallace &copy; <span id="currentYear"></span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
